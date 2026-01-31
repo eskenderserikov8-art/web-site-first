@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Стоматолог | Қабылдау және кеңес</title>
+  <meta name="description" content="Тәжірибелі стоматолог. Қызметтер: емдеу, тіс тазалау, пломба, консультация. Онлайн жазылу/WhatsApp." />
+
+  <!-- Open Graph (share үшін) -->
+  <meta property="og:title" content="Стоматолог — қабылдау және кеңес" />
+  <meta property="og:description" content="Қызметтер, бағалар, онлайн жазылу, пікірлер." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.09);
+      --text:#eaf1ff;
+      --muted: rgba(234,241,255,.72);
+      --accent:#7c3aed; /* күлгін */
+      --accent2:#22c55e; /* жасыл */
+      --line: rgba(255,255,255,.12);
+      --shadow: 0 25px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background:
+        radial-gradient(1000px 500px at 20% 10%, rgba(124,58,237,.35), transparent 60%),
+        radial-gradient(900px 450px at 85% 20%, rgba(34,197,94,.22), transparent 55%),
+        radial-gradient(1100px 600px at 50% 110%, rgba(59,130,246,.18), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      overflow-x:hidden;
+    }
+
+    /* Жұмсақ "қалқыма" анимация */
+    @keyframes floaty {
+      0%,100%{ transform: translateY(0)}
+      50%{ transform: translateY(-10px)}
+    }
+    @keyframes glow {
+      0%,100%{ filter: drop-shadow(0 0 0 rgba(124,58,237,0)); }
+      50%{ filter: drop-shadow(0 0 18px rgba(124,58,237,.45)); }
+    }
+    @keyframes pop {
+      from { transform: translateY(10px); opacity:0; }
+      to   { transform: translateY(0); opacity:1; }
+    }
+
+    /* NAV */
+    .nav{
+      position: sticky;
+      top:0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11,18,32,.55);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner{
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 14px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      text-decoration:none;
+      color: var(--text);
+      font-weight: 800;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(34,197,94,.75));
+      box-shadow: 0 14px 30px rgba(124,58,237,.25);
+      display:grid; place-items:center;
+      animation: floaty 5.5s ease-in-out infinite;
+    }
+    .logo span{font-size:18px}
+    .nav a.link{
+      color: var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      padding: 10px 12px;
+      border-radius: 12px;
+      transition: .25s;
+    }
+    .nav a.link:hover{
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+    }
+    .cta{
+      display:flex; gap:10px; align-items:center;
+      flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+    .btn{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 14px;
+      text-decoration:none;
+      font-weight: 700;
+      transition: .25s;
+      box-shadow: 0 10px 25px rgba(0,0,0,.25);
+      display:inline-flex; align-items:center; gap:10px;
+      cursor:pointer;
+    }
+    .btn:hover{
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.10);
+    }
+    .btn.primary{
+      border-color: rgba(124,58,237,.45);
+      background: linear-gradient(135deg, rgba(124,58,237,.9), rgba(59,130,246,.65));
+      animation: glow 4.8s ease-in-out infinite;
+    }
+    .badge{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(34,197,94,.14);
+      border: 1px solid rgba(34,197,94,.35);
+      color: rgba(226,255,235,.95);
+      font-weight: 700;
+    }
+
+    /* HERO */
+    .wrap{max-width: 1150px; margin: 0 auto; padding: 0 18px;}
+    .hero{
+      padding: 40px 0 20px;
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    @media (max-width: 980px){
+      .hero{grid-template-columns: 1fr; padding-top: 22px;}
+      .cta{justify-content:flex-start}
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-left{
+      padding: 26px;
+      position: relative;
+      overflow:hidden;
+    }
+    .hero-left::before{
+      content:"";
+      position:absolute;
+      inset:-80px;
+      background: radial-gradient(circle at 20% 20%, rgba(124,58,237,.32), transparent 40%),
+                  radial-gradient(circle at 85% 30%, rgba(34,197,94,.18), transparent 40%);
+      filter: blur(0px);
+      opacity:.9;
+      transform: rotate(8deg);
+    }
+    .hero-left > *{ position: relative; }
+    .kicker{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-bottom: 14px;
+      animation: pop .6s ease-out both;
+    }
+    h1{
+      margin: 0 0 12px;
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height: 1.08;
+      letter-spacing: .2px;
+      animation: pop .7s ease-out both;
+    }
+    .lead{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 62ch;
+      animation: pop .8s ease-out both;
+    }
+    .chips{
+      display:flex; gap:10px; flex-wrap:wrap; margin: 14px 0 18px;
+    }
+    .chip{
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color: rgba(234,241,255,.88);
+      font-weight: 700;
+      font-size: 13px;
+      transition: .25s;
+    }
+    .chip:hover{ transform: translateY(-2px); background: rgba(255,255,255,.09); }
+
+    .hero-actions{
+      display:flex; gap:12px; flex-wrap:wrap;
+      margin-top: 6px;
+    }
+
+    /* Doctor card */
+    .hero-right{
+      padding: 18px;
+      display:grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 14px;
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-right::after{
+      content:"";
+      position:absolute;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(124,58,237,.18), transparent 65%);
+      right:-180px; top:-200px;
+      filter: blur(2px);
+    }
+    .doc{
+      display:flex; gap: 14px; align-items:center;
+      position:relative;
+    }
+    .photo{
+      width: 88px; height: 88px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      overflow:hidden;
+      flex: 0 0 auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,.35);
+    }
+    .photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .doc h2{ margin:0; font-size: 18px; }
+    .doc p{ margin:6px 0 0; color: var(--muted); line-height:1.5; font-size: 13.5px; }
+    .mini{
+      display:flex; gap:10px; flex-wrap:wrap;
+      position:relative;
+    }
+    .mini .pill{
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 13px;
+      color: rgba(234,241,255,.9);
+    }
+
+    /* Sections */
+    section{
+      margin-top: 18px;
+    }
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 12px;
+      margin: 40px 0 14px;
+    }
+    .section-head h3{
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: .2px;
+    }
+    .section-head p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height:1.5;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 980px){ .grid{ grid-template-columns: 1fr; } }
+
+    .tile{
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      transition: .25s;
+      position:relative;
+      overflow:hidden;
+    }
+    .tile:hover{
+      transform: translateY(-3px);
+      background: rgba(255,255,255,.08);
+    }
+    .tile b{display:block; margin-bottom: 8px;}
+    .tile p{margin:0; color: var(--muted); line-height:1.6; font-size: 13.5px;}
+
+    /* Calculator */
+    .calc{
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 980px){ .calc{ grid-template-columns:1fr; } }
+
+    .form{
+      display:grid;
+      gap: 10px;
+    }
+    label{
+      font-size: 13px;
+      color: rgba(234,241,255,.86);
+      font-weight: 700;
+    }
+    select, input, textarea{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(11,18,32,.35);
+      color: var(--text);
+      outline:none;
+      transition: .25s;
+    }
+    select:focus, input:focus, textarea:focus{
+      border-color: rgba(124,58,237,.55);
+      box-shadow: 0 0 0 4px rgba(124,58,237,.18);
+    }
+    textarea{ min-height: 90px; resize: vertical; }
+
+    .total{
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(34,197,94,.35);
+      background: rgba(34,197,94,.10);
+    }
+    .total h4{ margin:0 0 10px; }
+    .sum{
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing:.3px;
+    }
+    .note{
+      margin-top: 10px;
+      color: rgba(234,241,255,.78);
+      font-size: 12.5px;
+      line-height:1.6;
+    }
+
+    /* FAQ */
+    .faq{
+      display:grid;
+      gap: 10px;
+    }
+    details{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight: 800;
+      color: rgba(234,241,255,.95);
+      list-style:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    details p{ color: var(--muted); margin: 10px 0 0; line-height:1.6; font-size: 13.5px; }
+
+    /* Reviews */
+    .reviews{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 980px){ .reviews{ grid-template-columns: 1fr; } }
+
+    .review-list{ display:grid; gap: 10px; }
+    .review{
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .review b{display:flex; justify-content:space-between; gap:10px}
+    .stars{ color: rgba(255,255,255,.85); font-weight:900; letter-spacing:1px; }
+    .review p{ margin: 8px 0 0; color: var(--muted); line-height:1.6; font-size: 13.5px; }
+
+    /* Legal */
+    .legal{
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+    }
+    .legal p{ margin: 10px 0 0; color: var(--muted); line-height:1.7; font-size: 13.5px; }
+    .legal .small{ font-size: 12.5px; opacity:.9; }
+
+    /* Footer */
+    footer{
+      margin-top: 44px;
+      border-top: 1px solid var(--line);
+      padding: 18px 0 30px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Scroll reveal */
+    .reveal{
+      opacity: 0;
+      transform: translateY(16px);
+      transition: .6s ease;
+    }
+    .reveal.show{
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Back to top */
+    #topBtn{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      display:none;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 16px;
+      cursor:pointer;
+      box-shadow: 0 20px 50px rgba(0,0,0,.35);
+      transition: .25s;
+    }
+    #topBtn:hover{ transform: translateY(-2px); }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#home">
+        <div class="logo"><span>🦷</span></div>
+        <div>
+          <div>Стоматолог</div>
+          <div style="font-size:12px;color:rgba(234,241,255,.70);font-weight:700">қабылдау • кеңес • ем</div>
+        </div>
+      </a>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <a class="link" href="#services">Қызметтер</a>
+        <a class="link" href="#calc">Баға есептеу</a>
+        <a class="link" href="#reviews">Пікірлер</a>
+        <a class="link" href="#legal">Құжаттар</a>
+        <a class="link" href="#contact">Байланыс</a>
+      </div>
+
+      <div class="cta">
+        <span class="badge">Онлайн жазылу бар</span>
+        <a class="btn primary" href="#contact">🗓️ Жазылу</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="wrap" id="home">
+    <div class="hero">
+      <div class="card hero-left reveal">
+        <div class="kicker">
+          <span class="badge">Сенімді маман</span>
+          <span class="badge" style="background:rgba(124,58,237,.14);border-color:rgba(124,58,237,.35)">Стерильділік • қауіпсіздік</span>
+        </div>
+
+        <h1>Стоматолог қабылдауы: әдемі күлкі — дұрыс күтімнен басталады ✨</h1>
+        <p class="lead">
+          Мұнда сіз дәрігер туралы ақпаратты көресіз: қызметтер, алдын ала баға есептеу, пікірлер және байланысу жолдары.
+          Сайтта заңдық маңызды бөлімдер де бар (құпиялық, келісім, лицензия/сертификат туралы ақпарат).
+        </p>
+
+        <div class="chips">
+          <div class="chip">✅ Консультация</div>
+          <div class="chip">✅ Тіс тазалау</div>
+          <div class="chip">✅ Пломба</div>
+          <div class="chip">✅ Қабыну/ауырсыну</div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#services">🦷 Қызметтерді көру</a>
+          <a class="btn" id="waBtn" href="#">💬 WhatsApp</a>
+          <a class="btn" href="#calc">🧾 Бағаны есептеу</a>
+        </div>
+
+        <p class="note" style="margin-top:14px">
+          ⚠️ Ескерту: Бұл сайт дәрігерлік диагноз қоюдың орнына жүрмейді. Нақты ем — тек қабылдау кезінде анықталады.
+        </p>
+      </div>
+
+      <div class="card hero-right reveal">
+        <div class="doc">
+          <div class="photo" title="Фото: doctor.jpg">
+            <img src="./image/image.png" alt="Дәрігердің фотосы">
+          </div>
+          <div>
+            <h2>Дәрігердің аты-жөні (Ақмарал Есимбекова)</h2>
+            <p>Стоматолог • 20+ жыл тәжірибе • Жұмыс орны: Dental City</p>
+          </div>
+        </div>
+
+        <div class="mini">
+          <div class="pill">⏱️ Қабылдау: 09:00–18:00</div>
+          <div class="pill">📍 Қала/мекенжай</div>
+          <div class="pill">⭐ Пациенттер пікірі жоғары</div>
+        </div>
+
+        <div class="tile" style="margin-top:4px">
+          <b>Неге осы дәрігер?</b>
+          <p>
+            Таза жұмыс, стерильді құралдар, пациентпен түсінікті сөйлесу және
+            ем жоспарын алдын ала түсіндіру.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="section-head">
+        <div>
+          <h3>Қызметтер</h3>
+          <p>Ең жиі сұралатын стоматологиялық қызметтер.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="tile reveal">
+          <b>🩺 Консультация</b>
+          <p>Ауыз қуысы тексеріліп, ем жоспары түсіндіріледі.</p>
+        </div>
+        <div class="tile reveal">
+          <b>🧼 Кәсіби тазалау</b>
+          <p>Тіс тасын кетіру, эмальді тазарту, гигиена бойынша кеңес.</p>
+        </div>
+        <div class="tile reveal">
+          <b>🦷 Пломба</b>
+          <p>Қуыстарды емдеу және тісті қалпына келтіру.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALC -->
+    <section id="calc">
+      <div class="section-head">
+        <div>
+          <h3>Бағаны алдын ала есептеу</h3>
+          <p>Бұл — шамамен есеп. Нақты баға қабылдау кезінде анықталады.</p>
+        </div>
+      </div>
+
+      <div class="calc reveal">
+        <div class="form">
+          <div>
+            <label>Қызмет түрі</label>
+            <select id="service">
+              <option value="consult">Консультация</option>
+              <option value="clean">Кәсіби тазалау</option>
+              <option value="fill">Пломба (1 тіс)</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Саны (қажет болса)</label>
+            <input id="qty" type="number" min="1" value="1"/>
+          </div>
+
+          <div>
+            <label>Ескертпе (міндетті емес)</label>
+            <textarea id="note" placeholder="Мысалы: тісім ауырады, оң жақ..."></textarea>
+          </div>
+
+          <button class="btn primary" id="calcBtn" type="button">🧮 Есептеу</button>
+        </div>
+
+        <div class="total">
+          <h4>Шамамен сумма</h4>
+          <div class="sum" id="sum">0 ₸</div>
+          <div class="note">
+            ⚖️ Ескерту: Бұл автомат есептеу — ақпараттық мақсатта.
+            Емдеу көлемі өзгерсе, баға да өзгеруі мүмкін.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <div class="section-head">
+        <div>
+          <h3>Жиі сұрақтар (FAQ)</h3>
+          <p>Бір басқанда ашылады.</p>
+        </div>
+      </div>
+
+      <div class="faq reveal">
+        <details>
+          <summary>Тіс ауырса не істеу керек?</summary>
+          <p>Ауырсынуды уақытша басатын дәрі туралы кеңесті тек дәрігер береді. Ең дұрысы — қабылдауға жазылу.</p>
+        </details>
+        <details>
+          <summary>Кәсіби тазалау қанша уақытта жасалады?</summary>
+          <p>Орташа 30–60 минут (жағдайға байланысты).</p>
+        </details>
+        <details>
+          <summary>Стерильділік қалай сақталады?</summary>
+          <p>Құралдар залалсыздандыру кезеңдерінен өтеді, бір реттік материалдар қолданылады.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews">
+      <div class="section-head">
+        <div>
+          <h3>Пікірлер</h3>
+          <p>Пікір қосу — сайтта сақталады (осы браузерде).</p>
+        </div>
+      </div>
+
+      <div class="reviews">
+        <div class="review-list reveal" id="reviewList">
+          <!-- JS арқылы толады -->
+        </div>
+
+        <div class="tile reveal">
+          <b>📝 Пікір қалдыру</b>
+          <p style="margin-bottom:12px;color:rgba(234,241,255,.78)">Атыңды, бағаңды және пікіріңді жаз.</p>
+
+          <label>Атың</label>
+          <input id="rName" placeholder="Мысалы: Айша"/>
+
+          <label style="margin-top:10px">Баға (1–5)</label>
+          <select id="rStars">
+            <option value="5">5 — өте жақсы</option>
+            <option value="4">4 — жақсы</option>
+            <option value="3">3 — орташа</option>
+            <option value="2">2 — нашарлау</option>
+            <option value="1">1 — ұнамады</option>
+          </select>
+
+          <label style="margin-top:10px">Пікір</label>
+          <textarea id="rText" placeholder="Қызмет сапасы туралы..."></textarea>
+
+          <button class="btn primary" id="addReview" type="button" style="margin-top:12px">➕ Қосу</button>
+          <button class="btn" id="clearReviews" type="button" style="margin-top:12px">🧹 Тазарту</button>
+
+          <p class="note">
+            ⚠️ Пікірлер модерациясыз сақталады. Көпшілікке шығару үшін сервер қажет.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEGAL -->
+    <section id="legal">
+      <div class="section-head">
+        <div>
+          <h3>Құқықтық ақпарат (узаконени)</h3>
+          <p>Сайтты “дұрыс” қылатын маңызды бөлімдер.</p>
+        </div>
+      </div>
+
+      <div class="legal reveal">
+        <b>1) Құпиялық саясаты</b>
+        <p>
+          Сайтта енгізілген деректер (аты, байланыс) тек пациентпен байланысу үшін қолданылуы мүмкін.
+          Деректерді үшінші тұлғаға беру — тек заң талап еткен жағдайда немесе пайдаланушы келісімімен жүзеге асады.
+        </p>
+
+        <b style="display:block;margin-top:14px">2) Пайдалану шарттары</b>
+        <p>
+          Бұл сайттағы ақпарат — таныстыру/ақпараттық мақсатта.
+          Нақты диагноз және ем жоспары тек дәрігер қабылдауында анықталады.
+        </p>
+
+        <b style="display:block;margin-top:14px">3) Лицензия/сертификат туралы</b>
+        <p class="small">
+          Егер клиникада лицензия/сертификат нөмірі болса, осы жерге жазылады:
+          <br><i>Мысалы: “Медициналық қызмет көрсету лицензиясы №____, берілген күні: __.__.____”</i>
+        </p>
+
+        <b style="display:block;margin-top:14px">4) Кері байланыс</b>
+        <p class="small">
+          Қате/шағым бойынша: клиника әкімшілігіне немесе ресми байланыс нөміріне хабарласуға болады.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-head">
+        <div>
+          <h3>Байланыс және жазылу</h3>
+          <p>WhatsApp немесе форма арқылы.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="tile reveal">
+          <b>📞 Телефон</b>
+          <p id="phoneText">+7-(747)-126-13-80</p>
+          <p class="note">Нөмірді өзіңдікін қой.</p>
+        </div>
+
+        <div class="tile reveal">
+          <b>💬 WhatsApp</b>
+          <p>Бір батырмамен чат ашылады.</p>
+          <button class="btn primary" id="waBtn2" type="button">WhatsApp ашу</button>
+        </div>
+
+        <div class="tile reveal">
+          <b>🗺️ Мекенжай</b>
+          <p>Altay </p>
+          <p class="note">Қаласаң кейін карта (Google Maps) қоса аламыз.</p>
+        </div>
+      </div>
+
+      <div class="tile reveal" style="margin-top:14px">
+        <b>🗓️ Жазылу формасы</b>
+        <p style="color:rgba(234,241,255,.78)">Жіберу WhatsApp-қа автомат кетеді (серверсіз “заңды” әрі оңай).</p>
+
+        <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:10px">
+          <div>
+            <label>Атың</label>
+            <input id="fName" placeholder="Атыңыз"/>
+          </div>
+          <div>
+            <label>Телефон</label>
+            <input id="fPhone" placeholder="+7 ..."/>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <label>Қысқаша мәселе</label>
+          <textarea id="fMsg" placeholder="Мысалы: тісім ауырады, консультация керек..."></textarea>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn primary" id="sendForm" type="button">📨 WhatsApp-қа жіберу</button>
+          <button class="btn" id="copyText" type="button">📋 Мәтінді көшіру</button>
+        </div>
+
+        <p class="note">
+          ✅ Келісім: “Жіберу” басқанда, өз деректеріңді байланысу үшін қолдануға келісесің.
+        </p>
+      </div>
+    </section>
+
+    <footer class="wrap">
+      © 2026 • Стоматолог таныстыру сайты • Жасалған: HTML + CSS + JS
+    </footer>
+  </div>
+
+  <button id="topBtn" title="Жоғарыға">⬆️</button>
+
+  <script>
+    // ====== Параметрлер (осыны толтырсаң болды) ======
+    const DOCTOR_NAME = "Дәрігердің аты-жөні";
+    const WHATSAPP_PHONE = "77471261380";
+    const PHONE_TEXT = "+7 (747) 126-13-80";
+
+    // ====== WhatsApp сілтемесі ======
+    function waLink(text){
+      return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
+    }
+    document.getElementById("phoneText").textContent = PHONE_TEXT;
+
+    const waBtn = document.getElementById("waBtn");
+    const waBtn2 = document.getElementById("waBtn2");
+    const defaultMsg = `Сәлеметсіз бе! ${DOCTOR_NAME} стоматологқа жазылғым келеді.`;
+
+    waBtn.href = waLink(defaultMsg);
+    waBtn2.addEventListener("click", ()=> window.open(waLink(defaultMsg), "_blank"));
+
+    // ====== Баға есептеу ======
+    const prices = {
+      consult: 5000,
+      clean: 15000,
+      fill: 12000
+    };
+
+    function formatKZT(n){
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₸";
+    }
+
+    document.getElementById("calcBtn").addEventListener("click", ()=>{
+      const service = document.getElementById("service").value;
+      const qty = Math.max(1, parseInt(document.getElementById("qty").value || "1", 10));
+      const sum = (prices[service] || 0) * qty;
+      document.getElementById("sum").textContent = formatKZT(sum);
+    });
+
+    // ====== Review сақтау (localStorage) ======
+    const KEY = "dent_reviews_v1";
+    const reviewList = document.getElementById("reviewList");
+
+    function stars(n){
+      return "★".repeat(n) + "☆".repeat(5-n);
+    }
+
+    function loadReviews(){
+      const raw = localStorage.getItem(KEY);
+      let arr = [];
+      try { arr = raw ? JSON.parse(raw) : []; } catch(e){ arr = []; }
+
+      // Егер бос болса, демо пікірлер
+      if(arr.length === 0){
+        arr = [
+          {name:"Айжан", stars:5, text:"Өте таза, тез және ауыртпай жасады.", date:new Date().toISOString()},
+          {name:"Нұрлан", stars:5, text:"Түсіндіріп айтты, сервис супер!", date:new Date().toISOString()}
+        ];
+      }
+
+      renderReviews(arr);
+      return arr;
+    }
+
+    function renderReviews(arr){
+      reviewList.innerHTML = "";
+      arr.slice().reverse().forEach(r=>{
+        const div = document.createElement("div");
+        div.className = "review";
+        const d = new Date(r.date);
+        div.innerHTML = `
+          <b>
+            <span>${r.name}</span>
+            <span class="stars">${stars(Number(r.stars))}</span>
+          </b>
+          <p>${r.text}</p>
+          <p style="margin-top:8px;font-size:12px;opacity:.8">
+            ${d.toLocaleDateString("kk-KZ")}
+          </p>
+        `;
+        reviewList.appendChild(div);
+      });
+    }
+
+    let reviews = loadReviews();
+
+    document.getElementById("addReview").addEventListener("click", ()=>{
+      const name = (document.getElementById("rName").value || "").trim();
+      const st = Number(document.getElementById("rStars").value);
+      const text = (document.getElementById("rText").value || "").trim();
+
+      if(!name || !text){
+        alert("Атың мен пікірді толтыршы 🙂");
+        return;
+      }
+
+      reviews.push({name, stars: st, text, date: new Date().toISOString()});
+      localStorage.setItem(KEY, JSON.stringify(reviews));
+      renderReviews(reviews);
+
+      document.getElementById("rName").value = "";
+      document.getElementById("rText").value = "";
+    });
+
+    document.getElementById("clearReviews").addEventListener("click", ()=>{
+      if(confirm("Пікірлерді тазартайын ба?")){
+        localStorage.removeItem(KEY);
+        reviews = [];
+        loadReviews();
+      }
+    });
+
+    // ====== Форма -> WhatsApp ======
+    document.getElementById("sendForm").addEventListener("click", ()=>{
+      const name = (document.getElementById("fName").value || "").trim();
+      const phone = (document.getElementById("fPhone").value || "").trim();
+      const msg = (document.getElementById("fMsg").value || "").trim();
+
+      const text =
+`Сәлеметсіз бе!
+Мен жазылғым келеді.
+
+Атым: ${name || "-"}
+Телефон: ${phone || "-"}
+Мәселе: ${msg || "-"}
+
+(Сайт арқылы жіберілді)`;
+
+      window.open(waLink(text), "_blank");
+    });
+
+    document.getElementById("copyText").addEventListener("click", async ()=>{
+      const name = (document.getElementById("fName").value || "").trim();
+      const phone = (document.getElementById("fPhone").value || "").trim();
+      const msg = (document.getElementById("fMsg").value || "").trim();
+
+      const text =
+`Атым: ${name || "-"}
+Телефон: ${phone || "-"}
+Мәселе: ${msg || "-"}`;
+
+      try{
+        await navigator.clipboard.writeText(text);
+        alert("Көшірілді ✅");
+      }catch(e){
+        alert("Көшіру сәтсіз болды. Қолмен белгіле де көшір.");
+      }
+    });
+
+    // ====== Scroll reveal ======
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting) en.target.classList.add("show");
+      });
+    }, {threshold: 0.14});
+
+    document.querySelectorAll(".reveal").forEach(el=> obs.observe(el));
+
+    // ====== Back to top ======
+    const topBtn = document.getElementById("topBtn");
+    window.addEventListener("scroll", ()=>{
+      topBtn.style.display = (window.scrollY > 600) ? "block" : "none";
+    });
+    topBtn.addEventListener("click", ()=> window.scrollTo({top:0, behavior:"smooth"}));
+  </script>
+</body>
+</html>
